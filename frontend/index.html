@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pub Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="login" class="login-screen">
+      <form id="loginForm" class="login-card">
+        <div class="brand-mark">🍸</div>
+        <h1>PUB <span>MANAGER</span></h1>
+        <p>Administración del bar</p>
+        <label
+          >Usuario<input
+            name="username"
+            value="admin"
+            required
+            autocomplete="username" /></label
+        ><label
+          >Contraseña<input
+            name="password"
+            type="password"
+            value="admin123"
+            required
+            autocomplete="current-password" /></label
+        ><button class="primary">Ingresar</button
+        ><small>Acceso inicial: admin / admin123</small>
+        <div id="loginError" class="error"></div>
+      </form>
+    </div>
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <span>🍸</span>
+          <div><b>PUB MANAGER</b><small>BAR ADMINISTRATION</small></div>
+        </div>
+        <nav id="nav">
+          <button data-page="dashboard" class="active">
+            ▦ <span>Dashboard</span></button
+          ><button data-page="pos">🛒 <span>Punto de venta</span></button
+          ><button data-page="tables">▤ <span>Mesas</span></button
+          ><button data-page="products">▣ <span>Productos</span></button
+          ><button data-page="stock">⇅ <span>Inventario</span></button
+          ><button data-page="cash">💵 <span>Caja</span></button
+          ><button data-page="reservations">▦ <span>Reservas</span></button
+          ><button data-page="reports">▥ <span>Reportes</span></button
+          ><button data-page="users" class="admin-only">
+            ♙ <span>Personal</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-pill">● <span id="userName">admin</span></div>
+          <button id="logout" class="logout">↪ Cerrar sesión</button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button id="mobileMenu" class="mobile-menu">☰</button>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSub">Resumen de actividad del establecimiento</p>
+          </div>
+          <div class="top-right">
+            <span class="live-dot"></span><span>Servicio activo</span>
+            <div class="avatar">🍻</div>
+          </div>
+        </header>
+        <section id="content" class="content"></section>
+      </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="modalRoot"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
